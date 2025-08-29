@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Review Detection</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <!-- Importing Poppins font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f7f9fc;
+            font-family: 'Poppins', sans-serif; /* Using Poppins font */
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            margin-top: 40px;
+        }
+        h1 {
+            font-size: 2.8rem;
+            color: #007bff; /* Updated color for the header */
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .card-header {
+            background-color: #007bff;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+        }
+        .card-body {
+            padding: 25px;
+        }
+        .btn-primary, .btn-success {
+            background-color: #007bff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover, .btn-success:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+        .form-control-file {
+            border-radius: 0;  /* Remove border-radius */
+            border: none; /* Remove border */
+            padding: 10px;
+            transition: border-color 0.3s ease; /* Smooth transition */
+        }
+        .form-control-file:focus {
+            border: none; /* Ensure no border on focus */
+            outline: none; /* Remove default outline */
+        }
+        .form-control {
+            border-radius: 30px;
+            border: 1px solid #ced4da;
+            padding: 10px;
+        }
+        .fake-review {
+            border: 2px solid red;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            background-color: #ffe6e6;
+            box-shadow: 0 4px 6px rgba(255, 0, 0, 0.1);
+            animation: fadeIn 1s ease-in-out;
+        }
+        .alert {
+            font-size: 1.2rem;
+            padding: 20px;
+            border-radius: 30px;
+            text-align: center;
+        }
+        .alert-danger {
+            color: #721c24;
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+        .alert-success {
+            color: #155724;
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+        }
+        .review-message {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+        }
+        hr {
+            border-top: 2px solid #007bff;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        /* Fade In Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Fake Review Detection System</h1>
+        
+        <!-- Upload CSV Section -->
+        <div class="card mb-4">
+            <div class="card-header">
+                Upload a CSV File
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <input type="file" class="form-control-file" name="file" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Upload CSV</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Manual Review Entry Section -->
+        <div class="card mb-4">
+            <div class="card-header">
+                Manually Detect a Review
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="form-group">
+                        <input type="text" class="form-control" name="new_review" placeholder="Enter your review here" required>
+                    </div>
+                    <button type="submit" class="btn btn-success">Detect Review</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Display messages if review is fake or genuine -->
+        {% if message %}
+            <div class="alert alert-{{ 'danger' if color == 'red' else 'success' }} review-message">
+                {{ message }}
+            </div>
+        {% endif %}
+
+        <!-- Detected Fake Reviews Section -->
+        <h3>Detected Fake Reviews:</h3>
+        <hr>
+        <div id="fake-reviews">
+            {% if fake_reviews %}
+                {% for review in fake_reviews %}
+                    <div class="fake-review">
+                        <strong>Reviewer ID:</strong> {{ review['reviewerID'] }}<br>
+                        <strong>Maximum Content Similarity:</strong> {{ review['Maximum Content Similarity'] }}<br>
+                        <strong>Review Content:</strong> {{ review['reviewContent'] }}<br>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No fake reviews detected yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html> 

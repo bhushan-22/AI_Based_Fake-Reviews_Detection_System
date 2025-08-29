@@ -1,0 +1,75 @@
+/* static/styles.css */
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #333;
+}
+
+.container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 400px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 24px;
+    color: #4A90E2;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+form {
+    margin-top: 20px;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.label-upload {
+    background-color: #4A90E2;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+}
+
+.label-upload:hover {
+    background-color: #357ABD;
+}
+
+input[type="submit"] {
+    background-color: #4A90E2;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+input[type="submit"]:hover {
+    background-color: #357ABD;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    text-align: left;
+}
